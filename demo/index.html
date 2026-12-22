@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Analytics Dashboard — Working Demo (Sample Data)</title>
+<meta name="description" content="Interactive demo: explore sample Meta ad campaigns, ad sets and ads, placement and age breakdowns, and saved views. Fictional sample data only.">
+<style>
+:root{--bg:#160a24;--panel:#221136;--panel2:#2b1745;--line:rgba(216,180,254,.2);--text:#faf5ff;--muted:#cdb8e8;--violet:#a855f7;--pink:#ec4899;--cyan:#22d3ee;--amber:#fbbf24;--red:#fb7185;--green:#34d399;--grad:linear-gradient(120deg,#7c3aed,#db2777 55%,#f97316)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:50;background:rgba(22,10,36,.74);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-weight:600;font-size:.95rem}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;background:var(--grad);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(219,39,119,.4)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:.88rem;border-radius:9px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);cursor:pointer;font:inherit}
+.hero{padding-top:clamp(56px,9vw,104px);padding-bottom:clamp(44px,7vw,80px);background:radial-gradient(900px 480px at 88% -10%,rgba(219,39,119,.42),transparent 60%),radial-gradient(720px 440px at 4% 8%,rgba(124,58,237,.5),transparent 60%),linear-gradient(180deg,#200f38,#160a24)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;color:var(--cyan)}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.03em;margin:20px 0 16px;max-width:15ch}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(1.02rem,2vw,1.2rem);max-width:62ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.samplebar{margin-top:26px;border:1px dashed rgba(251,191,36,.55);background:rgba(251,191,36,.08);color:#fde68a;border-radius:12px;padding:12px 16px;font-size:.92rem;max-width:780px}
+.mock{margin-top:48px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.mockhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;font-weight:700}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#4c2a6e;display:block}.dots i:first-child{background:var(--red)}.dots i:nth-child(2){background:var(--amber)}.dots i:nth-child(3){background:var(--green)}
+.mockgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.mkpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mkpi small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem}
+.mkpi b{display:block;font-size:1.45rem;letter-spacing:-.02em}
+.mkpi span{color:var(--green);font-size:.85rem;font-weight:700}
+.creativeRow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.creative{border-radius:14px;padding:18px;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.creative b{font-size:1.02rem}.creative span{font-size:.85rem;opacity:.9}
+.c1{background:linear-gradient(140deg,#7c3aed,#db2777)}.c2{background:linear-gradient(140deg,#0e7490,#22d3ee);color:#04202b}.c3{background:linear-gradient(140deg,#9a3412,#f59e0b)}
+section{padding-top:clamp(52px,8vw,88px);padding-bottom:clamp(52px,8vw,88px)}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:68ch;margin-bottom:30px}
+.toolbox{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+select,input[type=text],input[type=number],input[type=search]{background:#1a0c2e;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font:inherit;min-width:0}
+select:focus,input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.68rem}
+.kpi b{display:block;font-size:1.26rem;letter-spacing:-.02em;white-space:nowrap}
+.chartbox{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px}
+.charthead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--pink);color:#fff;border-color:transparent}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:820px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid rgba(216,180,254,.1);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);text-transform:uppercase;font-size:.72rem;letter-spacing:.06em;background:rgba(255,255,255,.03)}
+tbody tr:hover{background:rgba(168,85,247,.08)}
+tr.adset td:first-child{padding-left:34px;color:var(--muted)}
+tr.ad td:first-child{padding-left:58px;color:var(--muted)}
+.toggle{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);border-radius:7px;width:26px;height:26px;cursor:pointer;font:inherit;font-weight:800;margin-right:8px;vertical-align:middle}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800}
+.tag.good{background:rgba(52,211,153,.15);color:var(--green)}.tag.warn{background:rgba(251,191,36,.15);color:var(--amber)}.tag.bad{background:rgba(251,113,133,.15);color:var(--red)}.tag.info{background:rgba(34,211,238,.14);color:var(--cyan)}
+.bdrow{display:grid;grid-template-columns:170px 1fr 150px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(216,180,254,.1)}
+.bdbar{height:14px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bdbar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.bdrow small{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin:14px 0 8px}.card p{color:var(--muted);font-size:.96rem}
+.icon{width:46px;height:46px;border-radius:13px;background:rgba(236,72,153,.14);display:grid;place-items:center;color:var(--pink)}
+.price{font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
+.price small{font-size:.95rem;color:var(--muted);font-weight:600}
+.card ul{list-style:none;margin:16px 0 22px;color:var(--muted)}
+.card li{padding:5px 0 5px 24px;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.card.hot{border-color:rgba(236,72,153,.6);background:linear-gradient(180deg,rgba(219,39,119,.15),var(--panel))}
+.note{color:var(--muted);font-size:.9rem;margin-top:14px}
+details{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;background:var(--panel)}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--muted);margin-top:10px}
+.viewchip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 8px 6px 14px;margin:0 8px 10px 0;font-weight:700;font-size:.9rem}
+.viewchip button{border:0;cursor:pointer;font:inherit;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.09);color:var(--text);font-size:.82rem;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#2b0f2e;border:1px solid rgba(236,72,153,.65);color:#fce7f3;padding:13px 20px;border-radius:12px;font-weight:700;z-index:99;transition:transform .3s;max-width:min(92vw,560px);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding-top:36px;padding-bottom:44px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(3,1fr)}.mockgrid{grid-template-columns:repeat(2,1fr)}.grid3,.creativeRow{grid-template-columns:1fr}.bdrow{grid-template-columns:110px 1fr 120px}}
+@media(max-width:720px){.navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#200f38;padding:18px clamp(18px,4vw,40px);border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.burger{display:block}.kpis{grid-template-columns:repeat(2,1fr)}.navcta{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap navin">
+<a class="logo" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 17c4-8 8-11 12-11 3 0 5 2 6 5-4 8-8 11-12 11-3 0-5-2-6-5Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>Meta Ads Analytics</a>
+<div class="navlinks" id="navlinks"><a href="#tool">Live Dashboard</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn sm navcta" href="#tool">Try the demo</a><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰ Menu</button></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="pill">● Working interactive demo · Sample data</span>
+<h1>See which creatives <span class="g">earn their budget.</span></h1>
+<p class="lead">Import an Ads Manager CSV export in the full app and explore campaigns, ad sets and ads with placement, age, gender and device breakdowns, creative-fatigue flags and client-ready reports — without handing over your ad account.</p>
+<div class="cta"><a class="btn" href="#tool">Explore sample dashboard →</a><a class="btn ghost" href="#pricing">See sample pricing</a></div>
+<div class="samplebar"><strong>SAMPLE DATA:</strong> every campaign, creative and rupee figure here is fictional and generated in your browser. It is <strong>not</strong> your ad account and cannot change spend. Real data needs the Meta Marketing API with a Meta app, App Review for read-only ads scopes and OAuth — or an Ads Manager CSV export imported into the full PHP/MySQL app.</div>
+
+<div class="mock" aria-hidden="true">
+<div class="mockhead"><span class="dots"><i></i><i></i><i></i></span><span>SAMPLE ACCOUNT · LAST 28 DAYS · INR</span><span class="tag warn">1 creative fatiguing</span></div>
+<div class="mockgrid">
+<div class="mkpi"><small>Spend (sample)</small><b id="mockSpend">₹—</b><span>28 days</span></div>
+<div class="mkpi"><small>Conversions</small><b id="mockConv">—</b><span>sample</span></div>
+<div class="mkpi"><small>ROAS</small><b id="mockRoas">—</b><span>value ÷ spend</span></div>
+<div class="mkpi"><small>Best placement</small><b style="font-size:1.15rem;padding-top:5px">Instagram Reels</b><span>sample slice</span></div>
+</div>
+<div class="creativeRow">
+<div class="creative c1"><b>Sample creative — “Monsoon Sale Reel”</b><span>CTR 2.8% · CPA ₹412</span></div>
+<div class="creative c2"><b>Sample creative — “Before / After”</b><span>CTR 1.9% · CPA ₹638</span></div>
+<div class="creative c3"><b>Sample creative — “Founder Story”</b><span>Fatigue flag · frequency 4.1, CTR −31%</span></div>
+</div>
+</div>
+</div></header>
+
+<section id="tool"><div class="wrap">
+<h2>The dashboard, working right here</h2>
+<p class="sub">Filter by objective, search, sort, change the date range — KPIs, charts, the campaign → ad set → ad hierarchy and breakdowns all recompute from the sample data. Save views in your browser and export CSV or JSON.</p>
+
+<div class="toolbox">
+<div class="controls">
+<div class="field"><label for="range">Date range (sample)</label>
+<select id="range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="28" selected>Last 28 days</option></select></div>
+<div class="field"><label for="objective">Objective</label>
+<select id="objective"><option value="">All objectives</option><option>Sales</option><option>Leads</option><option>Traffic</option><option>Engagement</option></select></div>
+<div class="field"><label for="sortBy">Sort campaigns by</label>
+<select id="sortBy"><option value="spend">Spend (high → low)</option><option value="conv">Conversions</option><option value="roas">ROAS</option><option value="ctr">CTR</option><option value="cpaAsc">CPA (low → high)</option><option value="name">Name A–Z</option></select></div>
+<div class="field" style="flex:1;min-width:190px"><label for="search">Search campaigns / ads</label>
+<input type="search" id="search" placeholder="e.g. reel, leads, sale…"></div>
+<button class="btn ghost sm" id="csvBtn" type="button">⬇ CSV</button>
+<button class="btn ghost sm" id="jsonBtn" type="button">⬇ JSON</button>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="chartbox">
+<div class="charthead"><strong id="chartTitle">Daily spend (sample, ₹)</strong>
+<div class="seg" id="chartSeg">
+<button type="button" data-m="spend" class="on">Spend</button>
+<button type="button" data-m="clicks">Clicks</button>
+<button type="button" data-m="conv">Conversions</button>
+<button type="button" data-m="ctr">CTR %</button>
+</div></div>
+<div id="chart"></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-tab="hierarchy" type="button">Campaigns → Ad Sets → Ads</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="breakdowns" type="button">Breakdowns</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="views" type="button">Saved Views</button>
+</div>
+
+<div id="pane-hierarchy">
+<div class="tablewrap"><table id="hierTable"><thead><tr>
+<th>Campaign / ad set / ad (sample)</th><th>Impr.</th><th>Reach (est.)</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Spend</th><th>Conv.</th><th>CPA</th><th>ROAS</th><th>Status</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="note" id="hierNote"></p>
+</div>
+
+<div id="pane-breakdowns" class="hidden">
+<div class="seg" id="bdSeg" style="margin-bottom:14px">
+<button type="button" data-b="placement" class="on">Placement</button>
+<button type="button" data-b="age">Age</button>
+<button type="button" data-b="gender">Gender</button>
+<button type="button" data-b="device">Device</button>
+</div>
+<div id="bdOut"></div>
+<p class="note">Breakdown slices are sample proportions applied to the currently filtered totals, so they move with your filters and date range. In the full app, breakdowns come from the slices in your Ads Manager export and are never summed with total rows.</p>
+</div>
+
+<div id="pane-views" class="hidden">
+<div class="controls" style="margin-bottom:8px">
+<div class="field" style="flex:1;min-width:220px"><label for="viewName">Name this view (current filters)</label>
+<input type="text" id="viewName" maxlength="48" placeholder="e.g. Sales — last 7 days"></div>
+<button class="btn sm" id="saveViewBtn" type="button">Save view</button>
+<button class="btn ghost sm" id="resetBtn" type="button">Reset filters &amp; views</button>
+</div>
+<div id="viewsOut"></div>
+<p class="note">Saved views live in your browser (localStorage) in this demo. In the full app, client reports are saved period summaries you can print to PDF or export as CSV.</p>
+</div>
+
+</div>
+</div></section>
+
+<section id="features" style="background:#1d0e33"><div class="wrap">
+<h2>Analytics without the account keys</h2>
+<p class="sub">The full app is core PHP 8.3+ + MySQL 8 — no framework, no Composer — and runs on ordinary shared hosting.</p>
+<div class="grid3">
+<div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg></div><h3>Tolerant CSV import</h3><p>Ads Manager header aliases (Day, Amount spent (INR), Link clicks, Results, Placement, Age…), currency symbols and several date formats. Re-importing replaces the same slice — never double-counts.</p></div>
+<div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h10M4 19h13"/></svg></div><h3>Full hierarchy</h3><p>Campaign, ad set and ad tables with creative comparison, plus placement / age / gender / device breakdowns with bar visuals.</p></div>
+<div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c4-8 8-11 12-11 3 0 5 2 6 5-4 8-8 11-12 11-3 0-5-2-6-5Z"/><circle cx="12" cy="12" r="2.6"/></svg></div><h3>Creative-fatigue flags</h3><p>Frequency at or above your threshold (default 3) combined with CTR down 20%+ in the second half vs the first flags a tiring creative before it burns budget.</p></div>
+<div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Dashboard &amp; pacing</h3><p>Spend, reach (est.), CTR, CPC, CPM, CPA, ROAS and frequency (est.), daily spend + CTR charts, a funnel, budget pacing with month-end projection and period comparison.</p></div>
+<div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 13h6M10 17h6"/></svg></div><h3>Client reports</h3><p>Saved period summaries with print/PDF via the browser and CSV export. Exact integer money math — uncomputable metrics show “—”, never a fake zero.</p></div>
+<div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Roles &amp; ownership</h3><p>Admin / manager / viewer roles (viewer read-only), per-account ownership checks, password_hash, CSRF on every POST, rate limits and an audit log.</p></div>
+</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Sample pricing</h2>
+<p class="sub">These are the sample tiers shipped in the app for the owner to replace. No payment gateway is connected and nothing is charged here — choosing a plan just remembers your pick in this browser.</p>
+<div class="grid3">
+<div class="card"><h3>Starter (Sample)</h3><div class="price">₹999<small>/month</small></div><ul><li>1 ad account</li><li>CSV import</li><li>90-day history</li><li>Hierarchy &amp; breakdowns</li></ul><button class="btn ghost planBtn" type="button" data-plan="Starter ₹999/mo (sample)">Choose Starter</button></div>
+<div class="card hot"><span class="tag good">Most popular (sample)</span><h3>Agency (Sample)</h3><div class="price">₹2,999<small>/month</small></div><ul><li>10 ad accounts</li><li>All breakdowns</li><li>Client reports</li><li>Creative-fatigue flags</li></ul><button class="btn planBtn" type="button" data-plan="Agency ₹2,999/mo (sample)">Choose Agency</button></div>
+<div class="card"><h3>Scale (Sample)</h3><div class="price">₹7,999<small>/month</small></div><ul><li>Unlimited accounts (sample)</li><li>Unlimited seats (sample)</li><li>Priority support (sample)</li><li>Self-hosted on your server</li></ul><button class="btn ghost planBtn" type="button" data-plan="Scale ₹7,999/mo (sample)">Choose Scale</button></div>
+</div>
+<p class="note" id="planNote"></p>
+</div></section>
+
+<section id="faq" style="background:#1d0e33"><div class="wrap">
+<h2>FAQ &amp; honest limits</h2>
+<p class="sub">What this demo is, and what the full app does and does not do.</p>
+<details open><summary>Is this my real Meta ads data?</summary><p>No. Every figure here is fictional sample data generated in your browser. Real account data requires the Meta Marketing API — a Meta app, App Review for read-only ads scopes, OAuth and encrypted token storage by the owner — or an Ads Manager CSV export imported into the full app, which is the working data path today.</p></details>
+<details><summary>Can this tool change my ad spend?</summary><p>No. It is an analytics dashboard; it cannot create, pause or edit campaigns or budgets, in the demo or the full app.</p></details>
+<details><summary>What does the full app need to run?</summary><p>PHP 8.3+ and MySQL 8. Point the web root at <code>public/</code>, open <code>public/install.php</code> once, then delete it. Without a config file it runs a bannered SQLite demo with seeded sample data.</p></details>
+<details><summary>Are payments and email connected?</summary><p>No. Pricing is sample pricing only, findings are in-app, and password resets are admin-assisted because email is not connected.</p></details>
+<details><summary>Is this affiliated with Meta?</summary><p>No. It is an independent tool, not affiliated with or endorsed by Meta, and uses no Meta logos. “Meta”, “Facebook” and “Instagram” are trademarks of their owner.</p></details>
+</div></section>
+
+<footer><div class="wrap foot">
+<div><strong style="color:var(--text)">Meta Ads Analytics Dashboard</strong><br>Working demo with fictional sample data · Full app: PHP 8.3+ + MySQL 8, self-hosted.<br>Not affiliated with or endorsed by Meta.</div>
+<div><a href="#tool">Live Dashboard</a> · <a href="#features">Features</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a><br><br>Built by <strong style="color:var(--text)">Shubham Bagde</strong></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const num=n=>Math.round(n).toLocaleString("en-IN");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400);}
+/* Fictional sample hierarchy: 28-day base totals per ad */
+const DATA=[
+{name:"Sample — Monsoon Sale (Sales)",objective:"Sales",status:"Active",adsets:[
+ {name:"Women 25–44 · Broad",ads:[
+  {name:"Monsoon Sale Reel",impr:412000,reach:286000,clicks:11540,spend:86400,conv:210,value:412000,freq:1.44},
+  {name:"Before / After Carousel",impr:268000,reach:201000,clicks:5090,spend:52100,conv:82,value:148000,freq:1.33}]},
+ {name:"Lookalike 1% · Purchasers",ads:[
+  {name:"Founder Story Video",impr:356000,reach:86800,clicks:4270,spend:68900,conv:64,value:121000,freq:4.10},
+  {name:"Offer Banner Static",impr:149000,reach:118000,clicks:2980,spend:24600,conv:47,value:89000,freq:1.26}]}]},
+{name:"Sample — Dental Leads Nagpur (Leads)",objective:"Leads",status:"Active",adsets:[
+ {name:"Nagpur 10 km · 28–55",ads:[
+  {name:"Smile Makeover Reel",impr:188000,reach:132000,clicks:5260,spend:39800,conv:164,value:0,freq:1.42},
+  {name:"Clinic Tour Video",impr:121000,reach:94000,clicks:2660,spend:21300,conv:71,value:0,freq:1.29}]},
+ {name:"Interest · Dental Care",ads:[
+  {name:"Implant FAQ Carousel",impr:96000,reach:71000,clicks:1730,spend:15800,conv:38,value:0,freq:1.35}]}]},
+{name:"Sample — Website Traffic (Traffic)",objective:"Traffic",status:"Active",adsets:[
+ {name:"India · Business Owners",ads:[
+  {name:"Portfolio Showcase",impr:224000,reach:176000,clicks:6720,spend:18900,conv:19,value:57000,freq:1.27},
+  {name:"Free Audit Lead Magnet",impr:167000,reach:129000,clicks:5010,spend:14200,conv:88,value:0,freq:1.29}]}]},
+{name:"Sample — Page Engagement Push",objective:"Engagement",status:"Paused",adsets:[
+ {name:"Followers + Similar",ads:[
+  {name:"Behind The Scenes Reel",impr:143000,reach:118000,clicks:3575,spend:8600,conv:0,value:0,freq:1.21},
+  {name:"Poll Story Ad",impr:88000,reach:74000,clicks:1936,spend:4900,conv:0,value:0,freq:1.19}]}]}
+];
+const BREAKDOWNS={
+ placement:[["Instagram Reels",.34,1.18],["Facebook Feed",.27,.94],["Instagram Feed",.18,1.02],["Stories",.12,.88],["Audience Network",.09,.62]],
+ age:[["18–24",.22,.82],["25–34",.36,1.12],["35–44",.24,1.08],["45–54",.12,.91],["55+",.06,.74]],
+ gender:[["Women",.54,1.06],["Men",.44,.94],["Unknown",.02,.7]],
+ device:[["Mobile",.86,1.0],["Desktop",.11,1.14],["Tablet",.03,.8]]
+};
+let state={days:28,objective:"",sortBy:"spend",query:"",metric:"spend",bd:"placement",open:{}};
+try{const s=JSON.parse(localStorage.getItem("maad_state")||"null");if(s)state={...state,...s};}catch(e){}
+let views=[];try{views=JSON.parse(localStorage.getItem("maad_views")||"[]");}catch(e){}
+function save(){localStorage.setItem("maad_state",JSON.stringify(state));localStorage.setItem("maad_views",JSON.stringify(views));}
+const scale=()=>state.days/28;
+function agg(ads){const f=scale();const t=ads.reduce((a,x)=>({impr:a.impr+x.impr*f,reach:a.reach+x.reach*Math.sqrt(f),clicks:a.clicks+x.clicks*f,spend:a.spend+x.spend*f,conv:a.conv+x.conv*f,value:a.value+x.value*f}),{impr:0,reach:0,clicks:0,spend:0,conv:0,value:0});
+ t.ctr=t.impr?t.clicks/t.impr*100:0;t.cpc=t.clicks?t.spend/t.clicks:0;t.cpm=t.impr?t.spend/t.impr*1000:0;t.cpa=t.conv?t.spend/t.conv:Infinity;t.roas=t.spend?t.value/t.spend:0;return t;}
+function allAds(c){return c.adsets.flatMap(s=>s.ads);}
+function filtered(){const q=state.query.trim().toLowerCase();
+ let list=DATA.filter(c=>(!state.objective||c.objective===state.objective)&&(!q||c.name.toLowerCase().includes(q)||allAds(c).some(a=>a.name.toLowerCase().includes(q))));
+ list=list.map(c=>({...c,t:agg(allAds(c))}));
+ const k=state.sortBy;
+ list.sort((a,b)=>k==="name"?a.name.localeCompare(b.name):k==="cpaAsc"?(a.t.cpa-b.t.cpa):(b.t[k]-a.t[k]));
+ return list;}
+function totals(){return agg(filtered().flatMap(allAds));}
+function renderKpis(){const t=totals();
+ const k=[["Spend (sample)",inr(t.spend)],["Impressions",num(t.impr)],["Reach (est.)",num(t.reach)],["Clicks / CTR",num(t.clicks)+" · "+t.ctr.toFixed(2)+"%"],["Conversions / CPA",num(t.conv)+" · "+(isFinite(t.cpa)?inr(t.cpa):"—")],["ROAS",t.value?t.roas.toFixed(2)+"×":"—"]];
+ $("#kpis").innerHTML=k.map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");}
+function dailySeries(){const t=totals();const out=[];let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+ for(let d=0;d<state.days;d++){const w=0.72+0.5*Math.sin(d/4.1)+rnd()*0.3;const spend=t.spend/state.days*w*1.08;const clicks=t.clicks/state.days*w;out.push({spend,clicks,conv:t.conv/state.days*w*(0.7+rnd()*0.6),ctr:clicks?clicks/(t.impr/state.days*w)*100:0});}return out;}
+function renderChart(){const s=dailySeries();const m=state.metric;const max=Math.max(...s.map(d=>d[m]),0.01);
+ const W=900,H=220,P=36,bw=(W-P*2)/Math.max(s.length,1);
+ const fmt=v=>m==="spend"?inr(v):m==="ctr"?v.toFixed(2)+"%":num(v);
+ const bars=s.map((d,i)=>{const h=(d[m]/max)*(H-P*1.6);return `<rect x="${(P+i*bw+2).toFixed(1)}" y="${(H-P-h).toFixed(1)}" width="${Math.max(bw-4,2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="url(#mg)"><title>Day ${i+1}: ${fmt(d[m])}</title></rect>`;}).join("");
+ $("#chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily ${m} chart (sample)"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="rgba(216,180,254,.35)"/>${bars}<text x="${P}" y="${H-8}" fill="#cdb8e8" font-size="12">${state.days} days ago</text><text x="${W-P}" y="${H-8}" fill="#cdb8e8" font-size="12" text-anchor="end">Today (sample)</text><text x="${P}" y="16" fill="#cdb8e8" font-size="12">Peak: ${fmt(max)}</text></svg>`;
+ $("#chartTitle").textContent="Daily "+(m==="spend"?"spend (sample, ₹)":m==="ctr"?"CTR % (sample)":m+" (sample)")+" — last "+state.days+" days, filtered";
+ $$("#chartSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));}
+function rowCells(t){return `<td>${num(t.impr)}</td><td>${num(t.reach)}</td><td>${num(t.clicks)}</td><td>${t.ctr.toFixed(2)}%</td><td>${inr(t.cpc)}</td><td>${inr(t.cpm)}</td><td><strong>${inr(t.spend)}</strong></td><td>${t.conv.toFixed(0)}</td><td>${isFinite(t.cpa)?inr(t.cpa):"—"}</td><td>${t.value?t.roas.toFixed(2)+"×":"—"}</td>`;}
+function renderHierarchy(){const list=filtered();let html="";
+ list.forEach((c,ci)=>{const open=state.open[ci]!==false;
+  html+=`<tr><td><button class="toggle" type="button" data-toggle="${ci}" aria-label="${open?"Collapse":"Expand"} ${c.name}">${open?"−":"+"}</button><strong>${c.name}</strong> <span class="tag info">${c.objective}</span></td>${rowCells(c.t)}<td><span class="tag ${c.status==="Active"?"good":"warn"}">${c.status}</span></td></tr>`;
+  if(open)c.adsets.forEach(s=>{html+=`<tr class="adset"><td>▸ ${s.name}</td>${rowCells(agg(s.ads))}<td></td></tr>`;
+   s.ads.forEach(a=>{const t=agg([a]);const fat=a.freq>=3;
+    html+=`<tr class="ad"><td>• ${a.name} ${fat?'<span class="tag bad">Fatigue: freq '+a.freq.toFixed(1)+'</span>':''}</td>${rowCells(t)}<td></td></tr>`;});});});
+ $("#hierTable tbody").innerHTML=html||`<tr><td colspan="12">No sample campaigns match these filters. Clear the search or objective to see all.</td></tr>`;
+ $$("[data-toggle]").forEach(b=>b.addEventListener("click",()=>{const i=b.dataset.toggle;state.open[i]=state.open[i]===false?true:false;renderHierarchy();save();}));
+ const t=totals();$("#hierNote").textContent=`${list.length} sample campaign(s) · ${state.days}-day filtered totals: ${inr(t.spend)} spend, ${num(t.clicks)} clicks, ${num(t.conv)} conversions. Reach/frequency are estimates as in an export. Fictional data — not an ad account.`;}
+function renderBreakdown(){const t=totals();const rows=BREAKDOWNS[state.bd];
+ const maxSpend=Math.max(...rows.map(r=>t.spend*r[1]));
+ $("#bdOut").innerHTML=rows.map(r=>{const spend=t.spend*r[1],conv=t.conv*r[1]*r[2],cpa=conv?spend/conv:Infinity;
+  return `<div class="bdrow"><div><strong>${r[0]}</strong><br><small>${(r[1]*100).toFixed(0)}% of spend (sample)</small></div><div class="bdbar"><i style="width:${maxSpend?spend/maxSpend*100:0}%"></i></div><div><strong>${inr(spend)}</strong><br><small>${num(conv)} conv. · CPA ${isFinite(cpa)?inr(cpa):"—"}</small></div></div>`;}).join("");
+ $$("#bdSeg button").forEach(b=>b.classList.toggle("on",b.dataset.b===state.bd));}
+function renderViews(){$("#viewsOut").innerHTML=views.length?views.map((v,i)=>`<span class="viewchip">${v.name}<button type="button" data-apply="${i}">Apply</button><button type="button" data-del="${i}" aria-label="Delete view ${v.name}">✕</button></span>`).join(""):'<p class="note" style="margin-top:0">No saved views yet — set filters above, name the view, and save it.</p>';
+ $$("[data-apply]").forEach(b=>b.addEventListener("click",()=>{const v=views[+b.dataset.apply];Object.assign(state,v.state);syncControls();renderAll();toast("View applied: "+v.name);}));
+ $$("[data-del]").forEach(b=>b.addEventListener("click",()=>{const v=views.splice(+b.dataset.del,1)[0];save();renderViews();toast("View deleted: "+v.name);}));}
+function syncControls(){$("#range").value=String(state.days);$("#objective").value=state.objective;$("#sortBy").value=state.sortBy;$("#search").value=state.query;}
+function renderAll(){renderKpis();renderChart();renderHierarchy();renderBreakdown();renderViews();save();}
+function renderMock(){const keep={...state};state={...state,days:28,objective:"",query:""};const t=totals();
+ $("#mockSpend").textContent=inr(t.spend);$("#mockConv").textContent=num(t.conv);$("#mockRoas").textContent=t.roas.toFixed(2)+"×";state=keep;}
+$("#range").addEventListener("change",e=>{state.days=+e.target.value;renderAll();toast("Date range updated — sample dashboard recomputed for "+state.days+" days.");});
+$("#objective").addEventListener("change",e=>{state.objective=e.target.value;renderAll();});
+$("#sortBy").addEventListener("change",e=>{state.sortBy=e.target.value;renderHierarchy();save();toast("Campaigns sorted by "+e.target.selectedOptions[0].textContent+".");});
+$("#search").addEventListener("input",e=>{state.query=e.target.value;renderKpis();renderChart();renderHierarchy();renderBreakdown();save();});
+$$("#chartSeg button").forEach(b=>b.addEventListener("click",()=>{state.metric=b.dataset.m;renderChart();save();}));
+$$("#bdSeg button").forEach(b=>b.addEventListener("click",()=>{state.bd=b.dataset.b;renderBreakdown();save();}));
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{$$(".tab").forEach(x=>x.setAttribute("aria-selected",x===t?"true":"false"));["hierarchy","breakdowns","views"].forEach(p=>$("#pane-"+p).classList.toggle("hidden",p!==t.dataset.tab));}));
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$("#csvBtn").addEventListener("click",()=>{const rows=[["Level","Name (SAMPLE DATA)","Objective","Impressions","Reach est","Clicks","CTR %","CPC INR","CPM INR","Spend INR","Conversions","CPA INR","ROAS"]];
+ filtered().forEach(c=>{const push=(lvl,name,t)=>rows.push([lvl,name,c.objective,Math.round(t.impr),Math.round(t.reach),Math.round(t.clicks),t.ctr.toFixed(2),t.cpc.toFixed(2),t.cpm.toFixed(2),t.spend.toFixed(2),t.conv.toFixed(1),isFinite(t.cpa)?t.cpa.toFixed(2):"",t.value?t.roas.toFixed(2):""]);
+  push("Campaign",c.name,c.t);c.adsets.forEach(s=>{push("Ad set",s.name,agg(s.ads));s.ads.forEach(a=>push("Ad",a.name,agg([a])));});});
+ download("sample-meta-ads-"+state.days+"d.csv",rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");
+ toast("Sample hierarchy exported as CSV ("+state.days+" days, current filters).");});
+$("#jsonBtn").addEventListener("click",()=>{const payload={sampleData:true,note:"Fictional sample data from the interactive demo — not a real ad account.",days:state.days,filters:{objective:state.objective||"All",search:state.query},totals:(()=>{const t=totals();return{spendINR:Math.round(t.spend),impressions:Math.round(t.impr),clicks:Math.round(t.clicks),conversions:Math.round(t.conv),roas:+t.roas.toFixed(2)};})(),
+ campaigns:filtered().map(c=>({name:c.name,objective:c.objective,status:c.status,spendINR:Math.round(c.t.spend),conversions:Math.round(c.t.conv),adSets:c.adsets.map(s=>({name:s.name,ads:s.ads.map(a=>a.name)}))}))};
+ download("sample-meta-ads-"+state.days+"d.json",JSON.stringify(payload,null,2),"application/json");
+ toast("Sample dashboard exported as JSON.");});
+$("#saveViewBtn").addEventListener("click",()=>{const name=$("#viewName").value.trim()||("View "+(views.length+1)+" · "+state.days+"d"+(state.objective?" · "+state.objective:""));
+ views.push({name,state:{days:state.days,objective:state.objective,sortBy:state.sortBy,query:state.query,metric:state.metric,bd:state.bd}});
+ $("#viewName").value="";save();renderViews();toast("View saved in your browser: "+name);});
+$("#resetBtn").addEventListener("click",()=>{views=[];state={days:28,objective:"",sortBy:"spend",query:"",metric:"spend",bd:"placement",open:{}};syncControls();renderAll();toast("Filters and saved views reset.");});
+$$(".planBtn").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("maad_plan",b.dataset.plan);$("#planNote").textContent="Selected: "+b.dataset.plan+". Sample pricing only — no payment is taken; the owner sets real prices in the full app.";toast("Plan noted: "+b.dataset.plan+" (sample, no charge).");}));
+const savedPlan=localStorage.getItem("maad_plan");if(savedPlan)$("#planNote").textContent="Selected: "+savedPlan+". Sample pricing only — no payment is taken.";
+$("#burger").addEventListener("click",()=>{const n=$("#navlinks");const open=n.classList.toggle("open");$("#burger").setAttribute("aria-expanded",open);});
+$$("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
+syncControls();renderMock();renderAll();
+</script>
+</body>
+</html>
